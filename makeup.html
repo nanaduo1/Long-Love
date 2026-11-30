@@ -80,16 +80,22 @@
 
     <!-- 页头 -->
     <div class="mt-4 mb-5 flex justify-between items-start px-1">
-        <div>
+        <div class="min-w-0">
             <div class="flex items-center gap-2 mb-1">
-                <div class="w-1.5 h-1.5 rounded-full bg-[#C76D87]"></div>
-                <p class="text-[12px] text-[#A88A96] font-bold tracking-[0.22em] uppercase">Personal Image · 2026</p>
+                <div id="ghStatusDot" class="w-2 h-2 rounded-full bg-[#C76D87] shadow-[0_0_8px_rgba(199,109,135,0.55)]"></div>
+                <p class="text-[12px] text-[#B0576F] font-bold tracking-wide whitespace-nowrap" id="realTimeClock">加载中...</p>
             </div>
             <h1 class="text-2xl font-extrabold text-[#2B1B22] tracking-tight">我的妆容管理</h1>
         </div>
-        <button onclick="openProfileModal()" aria-label="个人中心" class="bg-white p-2.5 rounded-full shadow-sm active:scale-95 transition text-[#8A7180]">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
-        </button>
+        <div class="flex items-center gap-2 shrink-0 ml-2">
+            <div id="weatherBtn" class="bg-white px-3 h-10 rounded-full shadow-sm flex items-center justify-center gap-1">
+                <span id="homeWeatherIcon" class="text-base">⛅</span>
+                <span id="homeWeatherTemp" class="text-[12px] font-bold text-[#8A7180] hidden">--°</span>
+            </div>
+            <button onclick="openProfileModal()" aria-label="个人中心" class="bg-white p-2.5 h-10 w-10 rounded-full shadow-sm active:scale-95 transition text-[#8A7180] flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+            </button>
+        </div>
     </div>
 
     <!-- 主视觉 -->
@@ -848,6 +854,49 @@
     <script>
         function openProfileModal() { document.getElementById('profileModal').classList.remove('hidden'); }
         function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
+
+        (function () {
+            // 实时日期时间
+            const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            function updateClock() {
+                const d = new Date();
+                const hh = String(d.getHours()).padStart(2, '0');
+                const mm = String(d.getMinutes()).padStart(2, '0');
+                const ss = String(d.getSeconds()).padStart(2, '0');
+                document.getElementById('realTimeClock').textContent =
+                    `${d.getMonth() + 1}月${d.getDate()}日 ${weekdays[d.getDay()]} ${hh}:${mm}:${ss}`;
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // 天气（与首页共用同一份城市配置）
+            const weatherCodeMap = {
+                0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️',
+                45: '🌫️', 48: '🌫️',
+                51: '🌧️', 53: '🌧️', 55: '🌧️',
+                61: '🌧️', 63: '🌧️', 65: '🌧️',
+                71: '❄️', 73: '❄️', 75: '❄️',
+                80: '🌦️', 81: '🌦️', 82: '🌦️',
+                95: '⛈️', 96: '⛈️', 99: '⛈️'
+            };
+            const weatherConfig = JSON.parse(localStorage.getItem('weather_config')) || { name: 'Dongguan', lat: 23.0208, lon: 113.7518 };
+            (async function fetchWeather() {
+                try {
+                    const url = `https://api.open-meteo.com/v1/forecast?latitude=${weatherConfig.lat}&longitude=${weatherConfig.lon}&current_weather=true&timezone=auto`;
+                    const res = await fetch(url);
+                    if (!res.ok) throw new Error('Weather API Error');
+                    const data = await res.json();
+                    const code = data.current_weather.weathercode;
+                    const temp = Math.round(data.current_weather.temperature);
+                    document.getElementById('homeWeatherIcon').textContent = weatherCodeMap[code] || '🌥️';
+                    const tempEl = document.getElementById('homeWeatherTemp');
+                    tempEl.textContent = `${temp}°`;
+                    tempEl.classList.remove('hidden');
+                } catch (e) {
+                    // 失败时保留默认图标
+                }
+            })();
+        })();
     </script>
 
     <!-- 底部悬浮导航 -->
