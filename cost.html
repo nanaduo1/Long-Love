@@ -49,9 +49,9 @@
             </div>
             <h1 class="text-2xl font-extrabold text-gray-900 tracking-tight">费用统计</h1>
         </div>
-        <a href="index.html" class="bg-white p-2.5 rounded-full shadow-sm active:scale-95 transition text-gray-500">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        </a>
+        <button onclick="openProfileModal()" aria-label="个人中心" class="bg-white p-2.5 rounded-full shadow-sm active:scale-95 transition text-gray-500">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+        </button>
     </div>
 
     <!-- 总览卡片 (票据风格) -->
@@ -149,6 +149,26 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
         <span>记录新费用</span>
     </button>
+
+    <!-- 个人中心 -->
+    <div id="profileModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden z-[70] flex items-center justify-center p-6">
+        <div class="bg-white w-full max-w-xs rounded-2xl p-6 shadow-2xl animate-slide-up">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg font-bold">个人中心</h2>
+                <button onclick="closeProfileModal()" aria-label="关闭" class="bg-gray-100 rounded-full p-1 w-8 h-8 text-gray-500 font-bold">✕</button>
+            </div>
+            <div class="space-y-4">
+                <a href="index.html" class="block w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-3.5 rounded-xl font-bold text-center active:scale-95 transition flex items-center justify-center gap-2 shadow-lg shadow-blue-500/30">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span>回首页</span>
+                </a>
+                <a href="makeup.html" class="block w-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 text-white py-3.5 rounded-xl font-bold text-center active:scale-95 transition flex items-center justify-center gap-2 shadow-lg shadow-rose-500/30">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
+                    <span>我的妆容管理</span>
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- 全部历史弹窗 -->
     <div id="allHistoryModal" class="fixed inset-0 bg-white z-50 hidden overflow-y-auto">
@@ -593,6 +613,9 @@
 
         function setLoading(b) { document.getElementById('loadingOverlay').classList[b?'remove':'add']('hidden'); }
         function showError(msg) { const b=document.getElementById('errorBox'); b.innerText=msg; b.classList.remove('hidden'); setTimeout(()=>b.classList.add('hidden'),3000); }
+
+        function openProfileModal() { document.getElementById('profileModal').classList.remove('hidden'); }
+        function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
 
         init();
     </script>
