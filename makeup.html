@@ -14,7 +14,8 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", Helvetica, Arial, sans-serif;
             background-color: #F7F2F4; color: #2B1B22;
-            padding-bottom: calc(104px + env(safe-area-inset-bottom));
+            padding-bottom: 132px;
+            padding-bottom: calc(132px + env(safe-area-inset-bottom));
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: none;
         }
@@ -26,7 +27,7 @@
         section[id] { scroll-margin-top: 12px; }
 
         /* 底部悬浮导航 */
-        #bottomNav { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+        #bottomNav { padding-bottom: 14px; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
         #navGlow {
             transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s ease, height 0.4s ease;
             animation: navBreath 4.5s ease-in-out infinite;
