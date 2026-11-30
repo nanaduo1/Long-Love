@@ -46,6 +46,24 @@
         }
         .card.reveal.in { opacity: 1; transform: none; }
 
+        /* iOS 26 Safari Liquid Glass 底部工具栏取色锚点 */
+        #safariTint { display: none; }
+        @supports (-webkit-touch-callout: none) {
+            @media (max-width: 767px) {
+                #safariTint {
+                    display: block;
+                    position: fixed;
+                    left: 0;
+                    bottom: 0;
+                    width: 100%;
+                    height: 12px;
+                    background-color: #F7F2F4;
+                    pointer-events: none;
+                    z-index: 60;
+                }
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             #navGlow { animation: none; transition: none; }
@@ -818,6 +836,9 @@
             </div>
         </div>
     </nav>
+
+    <!-- iOS 26 Safari 底部工具栏取色锚点：避免白色磨砂导航把工具栏染成白色 -->
+    <div id="safariTint" aria-hidden="true"></div>
 
     <script>
         (function () {
