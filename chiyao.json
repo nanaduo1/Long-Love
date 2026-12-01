@@ -573,5 +573,13 @@
     "taken_pm": false,
     "time_pm": "",
     "water_count": 0
+  },
+  {
+    "date": "2026-12-01",
+    "taken_am": true,
+    "time_am": "11:14",
+    "taken_pm": false,
+    "time_pm": "",
+    "water_count": 0
   }
 ]
